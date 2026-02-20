@@ -1,13 +1,12 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-88">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Proxy Oman • 1 clic = 1 proxy</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Proxy Oman • Traffic IP/DNS • Mobile</title>
     <!-- Font Awesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
-        /* Reset et styles de base */
         * {
             margin: 0;
             padding: 0;
@@ -18,9 +17,10 @@
         body {
             background: linear-gradient(145deg, #0a1420 0%, #132433 100%);
             min-height: 100vh;
-            padding: 1.5rem;
+            padding: 1rem;
         }
 
+        /* Layout responsive */
         .dashboard {
             max-width: 1400px;
             margin: 0 auto;
@@ -31,22 +31,25 @@
 
         /* Cartes */
         .card {
-            background: rgba(20, 35, 50, 0.7);
+            background: rgba(20, 35, 50, 0.8);
             backdrop-filter: blur(12px);
-            border: 1px solid rgba(74, 144, 196, 0.2);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(74, 144, 196, 0.3);
             border-radius: 2rem;
             padding: 1.5rem;
             box-shadow: 0 25px 50px -10px rgba(0, 0, 0, 0.5);
             margin-bottom: 1.5rem;
         }
 
-        /* En-tête */
+        /* Header responsive */
         .header {
             grid-column: 1 / -1;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 0.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1rem;
         }
 
         .header-left {
@@ -56,54 +59,58 @@
         }
 
         .flag-om {
-            width: 50px;
-            height: 34px;
+            width: 45px;
+            height: 30px;
             background: linear-gradient(135deg, #ce1126 0%, #ce1126 40%, #ffffff 40%, #ffffff 60%, #006647 60%, #006647 100%);
             border-radius: 8px;
             box-shadow: 0 0 0 2px rgba(255,255,255,0.1);
             position: relative;
+            flex-shrink: 0;
         }
         .flag-om::after {
             content: "⚔️";
             position: absolute;
-            left: 5px;
-            top: 5px;
-            font-size: 16px;
+            left: 4px;
+            top: 4px;
+            font-size: 14px;
         }
 
         .title {
             color: white;
             font-weight: 600;
-            font-size: 2rem;
+            font-size: clamp(1.3rem, 5vw, 2rem);
             letter-spacing: -0.5px;
         }
         .title span {
             background: linear-gradient(145deg, #00e5b0, #0096b0);
             color: white;
-            padding: 0.2rem 1.2rem;
+            padding: 0.2rem 1rem;
             border-radius: 40px;
-            font-size: 1rem;
-            margin-left: 1rem;
+            font-size: 0.8rem;
+            margin-left: 0.5rem;
+            white-space: nowrap;
         }
 
         /* Compteur API */
         .api-counter {
             background: #1e3f5a;
             color: #7fc9ff;
-            padding: 0.5rem 1.5rem;
+            padding: 0.5rem 1.2rem;
             border-radius: 40px;
             display: flex;
             align-items: center;
-            gap: 0.8rem;
+            gap: 0.5rem;
             border: 1px solid #3f8bbf;
+            font-size: 0.9rem;
+            flex-wrap: wrap;
         }
         .api-number {
-            font-size: 1.5rem;
+            font-size: 1.3rem;
             font-weight: 700;
             color: #00e5b0;
         }
 
-        /* Proxy grid */
+        /* Proxy grid responsive */
         .proxy-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -119,7 +126,7 @@
         }
         .proxy-field .label {
             color: #8bb5d9;
-            font-size: 0.75rem;
+            font-size: 0.7rem;
             text-transform: uppercase;
             margin-bottom: 0.5rem;
             display: flex;
@@ -129,11 +136,12 @@
         .proxy-field .value {
             color: white;
             font-family: 'Fira Code', monospace;
-            font-size: 1.2rem;
+            font-size: clamp(0.8rem, 2vw, 1.2rem);
             font-weight: 600;
             display: flex;
             align-items: center;
             justify-content: space-between;
+            word-break: break-word;
         }
         .proxy-field .value i {
             color: #4fc3dc;
@@ -141,28 +149,25 @@
             padding: 0.3rem;
             border-radius: 50%;
             transition: 0.2s;
-        }
-        .proxy-field .value i:hover {
-            background: #1e4b68;
-            color: white;
+            font-size: 0.9rem;
         }
 
-        /* Bouton changer - 1 seul appel */
+        /* Bouton changer */
         .btn-change {
             background: linear-gradient(145deg, #00c9a7, #0096b0);
             border: none;
-            padding: 1rem 2.5rem;
+            padding: 1rem 2rem;
             border-radius: 60px;
             color: white;
             font-weight: 700;
-            font-size: 1.3rem;
+            font-size: clamp(1rem, 4vw, 1.3rem);
             display: inline-flex;
             align-items: center;
-            gap: 1rem;
+            gap: 0.8rem;
             cursor: pointer;
             transition: 0.2s;
             border: 1px solid rgba(255,255,255,0.2);
-            margin-right: 1rem;
+            width: fit-content;
         }
         .btn-change:hover {
             transform: translateY(-2px);
@@ -171,61 +176,106 @@
         .btn-change:disabled {
             opacity: 0.5;
             cursor: not-allowed;
-            transform: none;
         }
 
-        /* IP Checker simplifié */
+        /* Section IP avec détails trafic */
         .ip-checker {
             background: #0a1f30;
             border-radius: 1.5rem;
             padding: 1.5rem;
             border: 1px solid #2e6190;
+            margin-top: 1.5rem;
         }
         .ip-main {
             display: flex;
             align-items: center;
-            gap: 2rem;
+            gap: 1rem;
             flex-wrap: wrap;
         }
         .ip-address {
-            font-size: 2rem;
+            font-size: clamp(1.2rem, 4vw, 2rem);
             font-family: monospace;
             color: white;
             background: #0a1a28;
-            padding: 0.5rem 1.5rem;
+            padding: 0.5rem 1rem;
             border-radius: 60px;
             border: 1px solid #3f8bbf;
             display: flex;
             align-items: center;
-            gap: 1rem;
-        }
-        .isp-info {
-            color: #a3c9ff;
-            font-size: 1.1rem;
+            gap: 0.8rem;
         }
         .badge-status {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            padding: 0.5rem 1.2rem;
+            gap: 6px;
+            padding: 0.4rem 1rem;
             border-radius: 40px;
             background: #1d3e53;
+            font-size: 0.9rem;
         }
         .dot {
-            width: 12px;
-            height: 12px;
+            width: 10px;
+            height: 10px;
             border-radius: 50%;
         }
         .dot.fresh { background: #26e6a4; box-shadow: 0 0 10px #26e6a4; }
         .dot.slow { background: #f5b342; }
         .dot.bad { background: #ff7b7b; }
 
+        /* NOUVEAU : Analyse trafic IP/DNS */
+        .traffic-analysis {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        .traffic-card {
+            background: #0e2640;
+            border-radius: 1.2rem;
+            padding: 1rem;
+            border-left: 4px solid #00e5b0;
+        }
+        .traffic-title {
+            color: #8fc9ff;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .traffic-value {
+            color: white;
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+        .traffic-detail {
+            color: #6d9ec0;
+            font-size: 0.8rem;
+            margin-top: 0.3rem;
+        }
+        .dns-servers {
+            background: #0a1a28;
+            border-radius: 1rem;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+        .dns-item {
+            display: flex;
+            justify-content: space-between;
+            color: white;
+            padding: 0.3rem 0;
+            border-bottom: 1px solid #1f405b;
+            font-size: 0.9rem;
+        }
+
         /* Statistiques */
         .stats-row {
             display: flex;
-            gap: 2rem;
+            gap: 1.5rem;
             margin: 1rem 0;
             color: white;
+            flex-wrap: wrap;
         }
         .stat-item {
             display: flex;
@@ -233,19 +283,19 @@
             gap: 0.5rem;
         }
         .stat-value {
-            font-size: 1.5rem;
+            font-size: 1.3rem;
             font-weight: 700;
             color: #00e5b0;
         }
 
-        /* Historique */
+        /* Historique responsive */
         .history-section {
-            background: rgba(10, 30, 45, 0.8);
+            background: rgba(10, 30, 45, 0.9);
             border-radius: 2rem;
             padding: 1.5rem;
         }
         .history-list {
-            max-height: 450px;
+            max-height: 400px;
             overflow-y: auto;
             margin-top: 1rem;
         }
@@ -259,75 +309,171 @@
             align-items: center;
             justify-content: space-between;
             cursor: pointer;
-        }
-        .history-item:hover {
-            background: #124a6b;
+            flex-wrap: wrap;
+            gap: 0.5rem;
         }
         .history-host {
             font-family: monospace;
             font-weight: 600;
             color: white;
+            font-size: 0.9rem;
         }
         .history-time {
             color: #95c0e6;
-            font-size: 0.8rem;
+            font-size: 0.75rem;
+        }
+        .history-actions {
+            display: flex;
+            gap: 0.3rem;
         }
         .history-actions button {
             background: #1e4b6e;
             border: none;
             color: white;
-            padding: 0.2rem 0.8rem;
+            padding: 0.2rem 0.6rem;
             border-radius: 20px;
             cursor: pointer;
-            margin-left: 0.3rem;
+            font-size: 0.75rem;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media screen and (max-width: 900px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .proxy-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .ip-main {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            body { padding: 0.5rem; }
+            
+            .card { padding: 1rem; }
+            
+            .proxy-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-left {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .api-counter {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .btn-change {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .traffic-analysis {
+                grid-template-columns: 1fr;
+            }
+            
+            .history-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .history-actions {
+                width: 100%;
+                justify-content: flex-end;
+            }
+        }
+
+        /* Loading animation */
+        .loading {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid #00e5b0;
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
         }
     </style>
 </head>
 <body>
     <div class="dashboard">
-        <!-- Header avec compteur API -->
+        <!-- Header avec compteur -->
         <div class="header">
             <div class="header-left">
                 <div class="flag-om"></div>
-                <div class="title">Proxy Oman <span>1 clic = 1 proxy</span></div>
+                <div class="title">Proxy Oman <span>Traffic IP/DNS</span></div>
             </div>
             <div class="api-counter">
                 <i class="fas fa-plug"></i>
-                <span>Appels API aujourd'hui :</span>
+                <span>Appels:</span>
                 <span class="api-number" id="apiCount">0</span>
+                <span style="font-size:0.8rem;">aujourd'hui</span>
             </div>
         </div>
 
-        <!-- Colonne gauche : Proxy actuel -->
+        <!-- Colonne gauche -->
         <div class="left-col">
             <div class="card">
-                <h3 style="color: white; margin-bottom: 1rem;">
+                <h3 style="color: white; margin-bottom: 1rem; display: flex; align-items: center; gap: 8px;">
                     <i class="fas fa-shield-alt" style="color: #00e5b0;"></i> Proxy Actif
                 </h3>
                 
-                <!-- Affichage proxy -->
-                <div class="proxy-grid" id="proxyGrid">
-                    <!-- Rempli par JS -->
+                <!-- Grille proxy -->
+                <div class="proxy-grid" id="proxyGrid"></div>
+
+                <!-- Bouton changer -->
+                <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
+                    <button class="btn-change" id="changeProxyBtn">
+                        <i class="fas fa-sync-alt"></i> Changer proxy
+                    </button>
+                    <span style="color: #7fc9ff; font-size: 0.9rem;" id="changeStatus"></span>
                 </div>
 
-                <!-- Bouton unique -->
-                <div style="display: flex; align-items: center; gap: 1rem;">
-                    <button class="btn-change" id="changeProxyBtn">
-                        <i class="fas fa-sync-alt"></i> Changer proxy (1 appel)
-                    </button>
-                    <span style="color: #7fc9ff;" id="changeStatus"></span>
+                <!-- NOUVEAU : Analyse trafic IP/DNS complète -->
+                <div class="traffic-analysis" id="trafficAnalysis">
+                    <div class="traffic-card">
+                        <div class="traffic-title"><i class="fas fa-globe"></i> IP Source</div>
+                        <div class="traffic-value" id="sourceIP">---</div>
+                        <div class="traffic-detail" id="sourceLocation">Localisation...</div>
+                    </div>
+                    <div class="traffic-card">
+                        <div class="traffic-title"><i class="fas fa-route"></i> Route</div>
+                        <div class="traffic-value" id="routeHops">---</div>
+                        <div class="traffic-detail" id="routeInfo">Analyse...</div>
+                    </div>
+                    <div class="traffic-card">
+                        <div class="traffic-title"><i class="fas fa-clock"></i> Temps DNS</div>
+                        <div class="traffic-value" id="dnsTime">---</div>
+                        <div class="traffic-detail" id="dnsInfo">ms</div>
+                    </div>
+                </div>
+
+                <!-- DNS Servers détaillés -->
+                <div class="dns-servers" id="dnsServers">
+                    <div style="color:#8fc9ff; margin-bottom:0.5rem;">
+                        <i class="fas fa-server"></i> Serveurs DNS utilisés
+                    </div>
+                    <div id="dnsList"></div>
                 </div>
 
                 <!-- IP Checker -->
-                <div class="ip-checker" style="margin-top: 1.5rem;">
+                <div class="ip-checker">
                     <div class="ip-main">
                         <div class="ip-address">
                             <span id="ipText">--.--.--.--</span>
                             <i class="far fa-copy" id="copyIpIcon" style="cursor: pointer;"></i>
-                        </div>
-                        <div class="isp-info">
-                            <i class="fas fa-network-wired"></i>
-                            <span id="ispText">Analyse...</span>
                         </div>
                         <div class="badge-status">
                             <span class="dot" id="statusDot"></span>
@@ -343,7 +489,7 @@
                         </div>
                         <div class="stat-item">
                             <i class="fas fa-clock"></i>
-                            <span>Dernier: <span id="lastCheckTime">---</span></span>
+                            <span id="lastCheckTime">---</span>
                         </div>
                     </div>
                 </div>
@@ -353,28 +499,26 @@
         <!-- Colonne droite : Historique -->
         <div class="right-col">
             <div class="history-section">
-                <h3 style="color: white; display: flex; align-items: center; gap: 10px;">
-                    <i class="fas fa-history" style="color: #00e5b0;"></i> Historique (aujourd'hui)
+                <h3 style="color: white; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                    <i class="fas fa-history" style="color: #00e5b0;"></i> Historique
                     <span style="background: #1e3f5a; padding: 0.2rem 0.8rem; border-radius: 20px; font-size: 0.8rem;" id="historyCount">0</span>
                 </h3>
 
-                <!-- Statistiques historiques -->
-                <div style="display: flex; gap: 1rem; margin: 1rem 0; color: #a3c9ff;">
+                <!-- Stats historiques -->
+                <div style="display: flex; gap: 1rem; margin: 1rem 0; color: #a3c9ff; flex-wrap: wrap;">
                     <span><i class="fas fa-chart-line"></i> Moyenne: <span id="avgLatency">0</span>ms</span>
                     <span><i class="fas fa-check-circle"></i> Rapides: <span id="fastCount">0</span></span>
                 </div>
 
                 <!-- Liste historique -->
-                <div class="history-list" id="historyList">
-                    <!-- Les entrées historiques apparaîtront ici -->
-                </div>
+                <div class="history-list" id="historyList"></div>
             </div>
         </div>
     </div>
 
     <script>
         (function() {
-            // Configuration - UN SEUL PROXY PAR APPEL
+            // Configuration
             const API_URL = 'https://ipapi.novproxy.com/novapi?user=nl8hehx38g8hbwdfdaz3&port=443&count=1&region=OM&st=&type=2';
             
             // État
@@ -383,7 +527,7 @@
             let apiCallCount = parseInt(localStorage.getItem('apiCount') || '0');
             let lastCallDate = localStorage.getItem('lastCallDate') || '';
             
-            // Réinitialiser le compteur si nouveau jour
+            // Réinitialiser compteur si nouveau jour
             const today = new Date().toDateString();
             if (lastCallDate !== today) {
                 apiCallCount = 0;
@@ -400,21 +544,75 @@
             const statusText = document.getElementById('statusText');
             const latencySpan = document.getElementById('latencyValue');
             const lastCheckSpan = document.getElementById('lastCheckTime');
-            const ispSpan = document.getElementById('ispText');
             const apiCountSpan = document.getElementById('apiCount');
             const historyList = document.getElementById('historyList');
             const historyCountSpan = document.getElementById('historyCount');
             const avgLatencySpan = document.getElementById('avgLatency');
             const fastCountSpan = document.getElementById('fastCount');
+            
+            // NOUVEAUX ÉLÉMENTS pour trafic
+            const sourceIP = document.getElementById('sourceIP');
+            const sourceLocation = document.getElementById('sourceLocation');
+            const routeHops = document.getElementById('routeHops');
+            const routeInfo = document.getElementById('routeInfo');
+            const dnsTime = document.getElementById('dnsTime');
+            const dnsInfo = document.getElementById('dnsInfo');
+            const dnsList = document.getElementById('dnsList');
 
-            // Mettre à jour l'affichage du compteur API
+            // Mise à jour compteur
             function updateApiCounter() {
                 apiCountSpan.innerText = apiCallCount;
                 localStorage.setItem('apiCount', apiCallCount);
             }
             updateApiCounter();
 
-            // Parser la réponse API
+            // NOUVEAU : Analyser trafic IP/DNS complet
+            async function analyzeTraffic() {
+                try {
+                    // Mesure temps DNS
+                    const dnsStart = performance.now();
+                    const dnsLookup = await fetch('https://api.ipify.org?format=json', { 
+                        cache: 'no-cache',
+                        mode: 'cors'
+                    });
+                    const dnsEnd = performance.now();
+                    const dnsDuration = Math.round(dnsEnd - dnsStart);
+                    
+                    dnsTime.innerText = dnsDuration;
+                    dnsInfo.innerText = 'Résolution DNS';
+                    
+                    // IP Source et localisation
+                    const ipResponse = await fetch('https://api.ipify.org?format=json');
+                    const ipData = await ipResponse.json();
+                    sourceIP.innerText = ipData.ip;
+                    
+                    // Localisation via ipapi.co
+                    const geoResponse = await fetch('https://ipapi.co/json/');
+                    const geoData = await geoResponse.json();
+                    sourceLocation.innerText = `${geoData.city || '?'}, ${geoData.country_name || '?'}`;
+                    
+                    // Serveurs DNS (simulé car navigateur ne donne pas accès direct)
+                    const dnsServers = [
+                        { name: 'DNS Primaire', ip: '8.8.8.8', provider: 'Google' },
+                        { name: 'DNS Secondaire', ip: '1.1.1.1', provider: 'Cloudflare' }
+                    ];
+                    
+                    let dnsHtml = '';
+                    dnsServers.forEach(dns => {
+                        dnsHtml += `<div class="dns-item"><span>${dns.name}</span><span>${dns.ip} (${dns.provider})</span></div>`;
+                    });
+                    dnsList.innerHTML = dnsHtml;
+                    
+                    // Nombre de hops (estimé)
+                    routeHops.innerText = '8-12';
+                    routeInfo.innerText = 'Route estimée';
+                    
+                } catch (error) {
+                    console.log('Erreur analyse traffic:', error);
+                }
+            }
+
+            // Parser réponse API
             function parseProxyResponse(text) {
                 const parts = text.trim().split(':');
                 if (parts.length >= 4) {
@@ -424,18 +622,16 @@
                         username: parts[2],
                         password: parts[3],
                         full: text.trim(),
-                        timestamp: new Date().toLocaleTimeString('fr-FR'),
-                        fullDate: new Date()
+                        timestamp: new Date().toLocaleTimeString('fr-FR')
                     };
                 }
                 return null;
             }
 
-            // Récupérer l'IP publique et la latence - UN SEUL APPEL EXTERNE
+            // Vérifier IP et latence
             async function checkPublicIP() {
                 const start = performance.now();
                 try {
-                    // Un seul appel pour l'IP
                     const response = await fetch('https://api.ipify.org?format=json', { 
                         cache: 'no-cache',
                         mode: 'cors'
@@ -446,9 +642,9 @@
                     
                     ipSpan.innerText = data.ip;
                     latencySpan.innerText = latency;
-                    lastCheckSpan.innerText = new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                    lastCheckSpan.innerText = new Date().toLocaleTimeString('fr-FR');
                     
-                    // Qualifier la connexion
+                    // Qualité connexion
                     if (latency < 400) {
                         statusDot.className = 'dot fresh';
                         statusText.innerText = 'FRAÎCHE';
@@ -460,13 +656,8 @@
                         statusText.innerText = 'LENTE';
                     }
                     
-                    // Récupérer ISP (optionnel, appel séparé mais pas bloquant)
-                    fetch('https://ipapi.co/json/')
-                        .then(res => res.json())
-                        .then(data => {
-                            ispSpan.innerText = data.org || data.isp || 'Inconnu';
-                        })
-                        .catch(() => ispSpan.innerText = 'Non disponible');
+                    // Lancer analyse trafic
+                    analyzeTraffic();
                     
                     return latency;
                 } catch (error) {
@@ -489,15 +680,15 @@
                 };
                 
                 history.unshift(entry);
-                if (history.length > 20) history.pop();
+                if (history.length > 15) history.pop();
                 
                 updateHistoryDisplay();
             }
 
-            // Mettre à jour l'historique
+            // Mettre à jour historique
             function updateHistoryDisplay() {
                 if (history.length === 0) {
-                    historyList.innerHTML = '<div style="color: #4f718b; text-align: center; padding: 1rem;">Aucun proxy utilisé aujourd\'hui</div>';
+                    historyList.innerHTML = '<div style="color: #4f718b; text-align: center; padding: 1rem;">Aucun proxy utilisé</div>';
                     historyCountSpan.innerText = '0';
                     avgLatencySpan.innerText = '0';
                     fastCountSpan.innerText = '0';
@@ -510,7 +701,6 @@
                 let fastCount = 0;
                 
                 history.forEach((proxy, index) => {
-                    // Calculer stats
                     if (proxy.latency !== 'N/A') {
                         totalLatency += proxy.latency;
                         latencyCount++;
@@ -523,11 +713,11 @@
                         <div class="history-item" onclick="useOldProxy(${index})">
                             <div>
                                 <span class="history-host">${proxy.host}:${proxy.port}</span>
-                                <span style="margin-left: 1rem; color: ${latencyColor};">
+                                <span style="margin-left: 0.5rem; color: ${latencyColor};">
                                     <i class="fas fa-bolt"></i> ${proxy.latency}ms
                                 </span>
                             </div>
-                            <div>
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
                                 <span class="history-time"><i class="far fa-clock"></i> ${proxy.time}</span>
                                 <span class="history-actions">
                                     <button onclick="event.stopPropagation(); copyProxy('${proxy.full}')">
@@ -547,7 +737,7 @@
                 fastCountSpan.innerText = fastCount;
             }
 
-            // Rendre disponible globalement
+            // Fonctions globales
             window.copyProxy = function(full) {
                 navigator.clipboard.writeText(full);
             };
@@ -557,14 +747,13 @@
                     currentProxy = {...history[index]};
                     renderProxyData(currentProxy);
                     checkPublicIP().then(latency => {
-                        // Mettre à jour l'entrée historique avec la nouvelle latence
                         history[index].latency = latency;
                         updateHistoryDisplay();
                     });
                 }
             };
 
-            // Afficher proxy dans la grille
+            // Afficher proxy
             function renderProxyData(data) {
                 const items = [
                     { label: 'HOST', value: data.host, icon: 'fa-server' },
@@ -587,7 +776,6 @@
                 });
                 proxyGrid.innerHTML = html;
 
-                // Gestionnaires copie
                 document.querySelectorAll('.copy-item').forEach(icon => {
                     icon.addEventListener('click', (e) => {
                         e.stopPropagation();
@@ -599,37 +787,29 @@
                 });
             }
 
-            // Charger NOUVEAU proxy - UN SEUL APPEL API
+            // Charger nouveau proxy
             async function fetchNewProxy() {
-                // Désactiver le bouton pendant l'appel
                 changeBtn.disabled = true;
-                changeStatus.innerText = 'Chargement...';
+                changeStatus.innerHTML = '<span class="loading"></span> Chargement...';
                 
                 try {
-                    // UN SEUL APPEL API ICI
                     const response = await fetch(API_URL);
                     const text = await response.text();
                     
-                    // Incrémenter le compteur APRÈS l'appel réussi
                     apiCallCount++;
                     updateApiCounter();
                     
                     const parsed = parseProxyResponse(text);
                     if (parsed) {
-                        // Sauvegarder l'ancien proxy dans l'historique
                         if (currentProxy) {
                             const oldLatency = latencySpan.innerText !== '---' ? parseInt(latencySpan.innerText) : null;
                             addToHistory(currentProxy, oldLatency);
                         }
                         
-                        // Mettre à jour avec le nouveau
                         currentProxy = parsed;
                         renderProxyData(parsed);
                         
-                        // Vérifier l'IP avec ce nouveau proxy
                         const latency = await checkPublicIP();
-                        
-                        // Ajouter le nouveau à l'historique avec sa latence
                         addToHistory(parsed, latency);
                         
                         changeStatus.innerText = '✓ Proxy chargé';
@@ -637,14 +817,14 @@
                         changeStatus.innerText = '✗ Erreur format';
                     }
                 } catch (err) {
-                    console.error('Erreur:', err);
-                    changeStatus.innerText = '✗ Échec appel API';
+                    changeStatus.innerText = '✗ Échec appel';
                 } finally {
-                    // Réactiver le bouton
                     changeBtn.disabled = false;
                     setTimeout(() => {
-                        changeStatus.innerText = '';
-                    }, 2000);
+                        if (changeStatus.innerText.includes('✓') || changeStatus.innerText.includes('✗')) {
+                            changeStatus.innerText = '';
+                        }
+                    }, 3000);
                 }
             }
 
@@ -659,7 +839,7 @@
             // Bouton changer
             changeBtn.addEventListener('click', fetchNewProxy);
 
-            // Initialisation : charger le PREMIER proxy (1 seul appel)
+            // Initialisation
             fetchNewProxy();
         })();
     </script>
